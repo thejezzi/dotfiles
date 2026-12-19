@@ -51,7 +51,7 @@ bindkey '^L' autosuggest-accept
 
 # --- Go ---
 # export GOROOT="/usr/local/go"
-# export GOPATH="$HOME/go"
+export GOPATH="$HOME/go"
 export GOLANG_CI_DIR="$HOME/go/bin/golangci-lint"
 
 # --- Node Version Manager (NVM) ---
