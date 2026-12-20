@@ -1,0 +1,19 @@
+{
+  "hideThinkingBlock": true,
+  "theme": "dark",
+  "enableInstallTelemetry": false,
+  "packages": [
+    "npm:pi-web-providers",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:pi-rewind",
+    "npm:@alasano/pi-mouse",
+    "npm:pi-lens",
+    "npm:@dietrichgebert/ponytail",
+    "npm:@hypabolic/pi-hypa",
+    "npm:pi-subagents",
+    "npm:pi-live-pricing",
+    "npm:@sting8k/pi-vcc",
+    "git:github.com/thejezzi/pi-notes"
+  ]
+}

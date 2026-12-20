@@ -1,0 +1,49 @@
+# Managed by the dotfiles repo; mise merges every file in conf.d.
+# Machine-specific pins belong in ~/.config/mise/config.toml, which `mise use -g` writes.
+[tools]
+# languages
+go = "latest"
+node = "latest"
+python = "latest"
+rust = "latest"
+uv = "latest"
+pipx = "latest"
+# shell and terminal
+fzf = "latest"
+ripgrep = "latest"
+fd = "latest"
+bat = "latest"
+zoxide = "latest"
+starship = "latest"
+glow = "latest"
+lazygit = "latest"
+lsd = "latest"
+superfile = "latest"
+herdr = "latest"
+tealdeer = "latest"
+# git, data, media
+gh = "latest"
+delta = "latest"
+yt-dlp = "latest"
+# go tools
+golangci-lint = "latest"
+staticcheck = "latest"
+gotestsum = "latest"
+air = "latest"
+protoc-gen-go = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
+"go:github.com/go-delve/delve/cmd/dlv" = "latest"
+# rust tools (compiled on first install)
+tree-sitter = "latest"
+"cargo:cargo-nextest" = "latest"
+"cargo:bacon" = "latest"
+"cargo:cargo-watch" = "latest"
+# Prebuilt release; on Linux it needs libssl.so.3 (Fedora 44 has it, Fedora 45 ships OpenSSL 4)
+"github:kaplanelad/shellfirm" = "latest"
+# python tools
+ruff = "latest"
+"pipx:mdformat" = "latest"
+"pipx:pylint" = "latest"
+# web and build
+"npm:markdownlint-cli" = "latest"
+wasm-tools = "latest"

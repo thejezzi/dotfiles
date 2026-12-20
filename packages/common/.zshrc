@@ -20,7 +20,6 @@ plugins=(
   fzf-tab
   zsh-autosuggestions
   fast-syntax-highlighting
-  shellfirm
 )
 
 if [ -f ~/.oh-my-zsh/custom/plugins/zsh-defer/zsh-defer.plugin.zsh ]; then
@@ -58,7 +57,7 @@ export GOLANG_CI_DIR="$HOME/go/bin/golangci-lint"
 export NVM_DIR="$HOME/.config/nvm"
 
 # --- Tmux Sessionizer ---
-export TMUX_SESSIONIZER_PATHS="$HOME/code $HOME/tmp $HOME/code/check24"
+export TMUX_SESSIONIZER_PATHS="$HOME/code $HOME/tmp"
 
 # --- Homebrew ---
 # Check for Homebrew installation and add to PATH
@@ -73,22 +72,8 @@ elif [ -x "/home/linuxbrew/.linuxbrew/bin/brew" ]; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
 
-# --- macOS-specific Configuration ---
-if [[ "$OSTYPE" == "darwin"* ]]; then
-  # SSH configuration for macOS
-  # export SSH_ASKPASS_REQUIRE="force"
-  export SSH_AUTH_SOCK="$HOME/.ssh/agent"
-  
-  # Add Homebrew's OpenSSH to PATH if available
-  if command -v brew &> /dev/null; then
-    export PATH=$(brew --prefix openssh)/bin:$PATH
-  fi
-fi
-
-
 # --- PATH ---
 # The order of path elements is important. Paths are searched from left to right.
-export PATH="$GOROOT/bin:$PATH"
 export PATH="$GOPATH/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.bin:$PATH"
@@ -103,41 +88,8 @@ fi
 # opencode
 export PATH="$HOME/.opencode/bin:$PATH"
 
-# --- API keys from gpg (non-blocking + stale-lock cleanup) ---
-# Prevents terminal startup hangs when gpg leaves stale pubring locks behind.
-_gpg_unlock_stale_pubring_lock() {
-  local lock_file="$HOME/.gnupg/public-keys.d/pubring.db.lock"
-  [[ -f "$lock_file" ]] || return 0
-
-  # lock format: "<pid>\n<host>"
-  local lock_pid
-  lock_pid="$(head -n 1 "$lock_file" 2>/dev/null | tr -cd '0-9')"
-
-  # If PID is gone, lock is stale -> remove lock artifacts.
-  if [[ -n "$lock_pid" ]] && ! kill -0 "$lock_pid" 2>/dev/null; then
-    rm -f "$HOME/.gnupg/public-keys.d/pubring.db.lock" "$HOME/.gnupg/public-keys.d/.#lk"*
-  fi
-}
-
-_gpg_export_secret_file() {
-  local var_name="$1"
-  local encrypted_file="$2"
-
-  [[ -n "$var_name" && -f "$encrypted_file" ]] || return 0
-  command -v gpg >/dev/null 2>&1 || return 0
-
-  _gpg_unlock_stale_pubring_lock
-
-  # Hard timeout so shell init can never block.
-  local secret
-  secret="$(timeout 1 gpg -q --batch --no-tty -d "$encrypted_file" 2>/dev/null || true)"
-
-  [[ -n "$secret" ]] && export "$var_name=$secret"
-}
-
-zsh-defer -c '_gpg_export_secret_file GEMINI_API_KEY "$HOME/gemini.gpg"'
-zsh-defer -c '_gpg_export_secret_file OPENROUTER_API_KEY "$HOME/openrouter.gpg"'
-zsh-defer -c '_gpg_export_secret_file TAVILY_API_KEY "$HOME/tavily.gpg"'
+# pi (installed by apply.sh)
+export PATH="$HOME/.pi/agent/bin:$PATH"
 
 # ==============================================================================
 # Aliases
@@ -145,7 +97,6 @@ zsh-defer -c '_gpg_export_secret_file TAVILY_API_KEY "$HOME/tavily.gpg"'
 
 # --- General ---
 alias c='clear'
-alias dotsync="$HOME/dotfiles/sync.sh"
 # Only alias 'open' and 'explorer' on non-macOS systems (macOS has native 'open' command)
 if [[ "$OSTYPE" != "darwin"* ]]; then
   alias open="xdg-open"
@@ -179,12 +130,10 @@ if command -v kitty &> /dev/null; then
 fi
 
 
-# --- Eza ---
-if command -v eza &> /dev/null; then
-  alias le='eza -l --git --icons --group-directories-first'
-  alias lee='eza -1la --git --icons --group-directories-first'
-else
-  echo "eza is not installed. Please install it with 'cargo install eza'"
+# --- lsd ---
+# apply.sh installs lsd. Guarded, because not every lsd build knows --init.
+if command -v lsd &> /dev/null; then
+  eval "$(lsd --init zsh 2>/dev/null)"
 fi
 
 # --- Clipboard ---
@@ -269,20 +218,11 @@ fi
 if command -v bat &> /dev/null; then
   export MANPAGER="sh -c 'bat -l man -p'"
 fi
-# -- Forti Issues -- 
-# Client may have some problems just kill the damn thing. It's not worth solving as somebody already
-# works on a replacement
-killforti() {
-  sudo pkill -f FortiClient
-  sudo pkill -f Fortinet
-  sudo pkill -f fct
-}
-
 # --- Zen browser profile path search function ---
 zen_profile() {
   if ! command -v fd &> /dev/null; then
     echo "fd-find is not installed" >&2
-    exit 1
+    return 1
   fi
 
   fd -H -t d ".*\.Default \(release\)*" $HOME -E cache -1
@@ -309,9 +249,13 @@ fi
 
 # --- Mise ---
 if command -v mise &> /dev/null; then
-  # initialise completions with ZSH's compinit
-  autoload -Uz compinit && compinit
   eval "$(mise activate zsh)"
+fi
+
+# --- shellfirm ---
+# Asks before risky commands. The hook comes from the binary (installed by mise), after mise is active.
+if command -v shellfirm &> /dev/null; then
+  eval "$(shellfirm init zsh)"
 fi
 
 # --- NVM ---
@@ -337,3 +281,10 @@ fi
 if command -v moria &> /dev/null; then
   source <(moria completions zsh)
 fi
+
+# --- Per-OS and per-profile fragments ---
+# packages/macos ships 10-macos.zsh, apply.sh generates 50-work.zsh (work profile only).
+for _zsh_fragment in "$HOME"/.config/zsh/conf.d/*.zsh(N); do
+  source "$_zsh_fragment"
+done
+unset _zsh_fragment

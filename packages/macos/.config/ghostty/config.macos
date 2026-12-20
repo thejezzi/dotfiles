@@ -1,0 +1,9 @@
+# Included by the common ghostty config (config-file = ?config.macos)
+macos-option-as-alt = true
+keybind = alt+s=text:ß
+keybind = alt+a=text:ä
+keybind = alt+o=text:ö
+keybind = alt+u=text:ü
+keybind = alt+shift+a=text:Ä
+keybind = alt+shift+o=text:Ö
+keybind = alt+shift+u=text:Ü

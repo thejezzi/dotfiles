@@ -1,0 +1,12 @@
+# A bare Fedora, like a fresh install: only sudo and the base tools, everything else comes from apply.sh.
+# Same release as the machine this is used on; override with --build-arg FEDORA=45
+ARG FEDORA=44
+FROM registry.fedoraproject.org/fedora:${FEDORA}
+RUN dnf -y install sudo findutils gawk diffutils util-linux-core procps-ng \
+    && dnf clean all \
+    && useradd -m flo \
+    && echo 'flo ALL=(ALL) NOPASSWD:ALL' >/etc/sudoers.d/flo
+USER flo
+COPY --chown=flo:flo . /home/flo/dotfiles
+WORKDIR /home/flo/dotfiles
+CMD ["bash", "tests/smoke.sh"]

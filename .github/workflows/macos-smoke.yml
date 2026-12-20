@@ -1,0 +1,28 @@
+name: macOS smoke test
+
+# Real macOS: start by hand in the Actions tab, or on pushes to this branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [macos-smoke]
+
+jobs:
+  smoke:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      # The runner already has brew and passwordless sudo.
+      - name: Test tools
+        run: brew install bats-core stow jq
+
+      - name: Unit tests
+        run: make test
+
+      - name: apply.sh twice on a fresh runner, then verify
+        run: bash tests/smoke.sh

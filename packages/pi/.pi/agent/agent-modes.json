@@ -1,0 +1,14 @@
+{
+	"allowedTools": {
+		"ask": [
+			"ask_user_question",
+			"hypa_shell"
+		],
+		"plan": [
+			"ask_user_question",
+			"hypa_shell",
+			"hypa_ls",
+			"hypa_find"
+		]
+	}
+}

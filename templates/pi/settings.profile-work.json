@@ -1,0 +1,17 @@
+{
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-6-luna",
+  "defaultThinkingLevel": "xhigh",
+  "packages": [
+    "git:github.com/thejezzi/pi-shadow-rewind",
+    "npm:@ayulab/oh-my-pi",
+    "npm:@mjasnikovs/pi-task",
+    "npm:cc-safety-net",
+    "npm:pi-agent-modes",
+    "npm:pi-cursor-sdk",
+    "npm:pi-frontend-check",
+    "npm:pi-mermaid",
+    "npm:pi-secret-drop",
+    "npm:pi-web-access"
+  ]
+}

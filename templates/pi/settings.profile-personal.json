@@ -1,0 +1,12 @@
+{
+  "defaultProvider": "openrouter",
+  "defaultModel": "deepseek/deepseek-v4.1-flash-1017",
+  "defaultThinkingLevel": "max",
+  "enabledModels": [
+    "openrouter/deepseek/deepseek-v4.1-flash-1017",
+    "openrouter/anthropic/claude-sonnet-5.5",
+    "openrouter/z-ai/glm-5.4",
+    "openrouter/z-ai/glm-4.5-air",
+    "openrouter/deepseek/deepseek-v4.1-flash-1214"
+  ]
+}

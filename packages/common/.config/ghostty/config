@@ -54,3 +54,6 @@ font-feature = liga
 
 theme = Kitty Default
 window-decoration = server
+link-previews = osc8
+# macOS-only keys live in packages/macos
+config-file = ?config.macos

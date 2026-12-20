@@ -1,0 +1,27 @@
+# command	fedora package	macos package	("-" = not needed there)
+git	git	git
+curl	curl	curl
+zsh	zsh	zsh
+tmux	tmux	tmux
+stow	stow	stow
+gpg	gnupg2	gnupg
+xclip	xclip	-
+fc-cache	fontconfig	-
+make	make	make
+cmake	cmake	cmake
+ninja	ninja-build	ninja
+pkg-config	pkgconf-pkg-config	pkgconf
+cc	gcc	-
+unzip	unzip	unzip
+msgfmt	gettext	gettext
+htop	htop	htop
+ncdu	ncdu	ncdu
+cloc	cloc	cloc
+cbonsai	cbonsai	cbonsai
+git-lfs	git-lfs	git-lfs
+jq	jq	jq
+ffmpeg	ffmpeg-free	ffmpeg
+upx	upx	upx
+wasm2wat	wabt	wabt
+7zz	7zip	sevenzip
+gtimeout	-	coreutils

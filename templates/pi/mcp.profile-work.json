@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "bitbucket": { "command": "npx", "args": ["-y", "@aashari/mcp-server-atlassian-bitbucket@3.1.0"] },
+    "excalidraw": { "command": "npx", "args": ["-y", "mcp-excalidraw-server@2.2.0"] },
+    "rea": { "command": "npx", "args": ["-y", "rea-agents@6.7.0", "mcp"] }
+  }
+}

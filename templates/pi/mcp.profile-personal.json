@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "camoufox": { "command": "uvx", "args": ["camoufox-playwright-mcp==0.1.6"] }
+  }
+}

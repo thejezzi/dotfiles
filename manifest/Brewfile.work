@@ -1,0 +1,4 @@
+# macOS only, work profile only. Add a line here to install another work app.
+brew "etcd"
+brew "openfortivpn"
+cask "microsoft-outlook"
